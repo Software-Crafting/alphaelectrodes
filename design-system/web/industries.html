@@ -41,16 +41,10 @@
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/catalogue.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/industries.js"></script>
   <script>
-    /* the jobs come from the applications on each product page */
-    const INDUSTRIES = [
-      { id: 'power', name: 'Power', job: 'Boiler tubes, steam pipelines, pressure vessels and tanks.', photo: 'power.jpg', ranges: ['creep-resisting', 'low-hydrogen', 'tig-wire', 'stainless'] },
-      { id: 'cement', name: 'Cement', job: 'Crusher hammers, worn parts and cast iron housings.', photo: 'cement.jpg', ranges: ['hard-facing', 'cast-iron', 'cutting'] },
-      { id: 'sugar', name: 'Sugar', job: 'Cane cutting knives, process tanks and general repairs.', photo: 'sugar.jpg', ranges: ['hard-facing', 'stainless', 'general-purpose'] },
-      { id: 'construction', name: 'Construction', job: 'Structural steel, bridges, cranes and site fabrication.', photo: 'construction.jpg', ranges: ['general-purpose', 'low-hydrogen', 'high-tensile', 'mig-wire'] },
-      { id: 'mining', name: 'Mining', job: 'Crusher hammers, mine rails and earth moving parts.', photo: 'mining.jpg', ranges: ['hard-facing', 'high-tensile', 'cutting'] },
-      { id: 'paper', name: 'Pulp and paper', job: 'Tanks, vessels, acid resisting coils and pipe fittings.', photo: 'paper.jpg', ranges: ['stainless', 'tig-wire', 'cast-iron'] },
-    ];
+    const INDUSTRIES = window.INDUSTRIES;
+    const byName = (name) => CATALOGUE.products.find((p) => p.name === name) ?? (() => { throw new Error(`No product named ${name}`); })();
     document.querySelector('[data-industries]').innerHTML = INDUSTRIES.map((ind, i) => `
       <article class="industry reveal" id="${ind.id}">
         <div class="section-head" style="margin-bottom:32px">
@@ -63,6 +57,11 @@
             ${ind.ranges.map((id) => Site.findCategory(id)).map((c) => `
               <a href="products.html?range=${c.id}">${Site.icon(c.id, 'ai md')}<span>${c.name}</span>${Site.icon('arrow-right')}</a>`).join('')}
           </div>
+        </div>
+        <h3 class="mini-title">Grades used in ${ind.name.toLowerCase()}</h3>
+        <div class="mini-products">
+          ${ind.grades.map(byName).map((p) => `
+            <a class="mini" href="product.html?id=${p.slug}"><img src="${p.image}" alt="" loading="lazy"><span><strong>${p.name}</strong>${Site.findCategory(p.category).name}</span></a>`).join('')}
         </div>
       </article>`).join('');
     Site.reveal();

@@ -49,6 +49,12 @@ products, forms and the tracker open on a plain heading so the content comes fir
 ## To confirm with Alpha Arc
 
 - Size lists in the forms are the standard sizes for each product kind (for example 2.5, 3.15, 4.0 mm for electrodes).
+- The old site gives one or two paragraphs per product and no specifications. Product pages add the AWS class,
+  process, current and shielding gas that follow from each grade's class (`assets/js/specs.js`), and approvals from
+  the approval letters. Alpha Arc to confirm, and to send real data sheets (chemistry, mechanical properties, sizes).
 - Popular grades on the home page are one everyday grade per range, not real sales figures.
 - Customer logos and approvals are the ones shown on the current site.
+- Approval details on the Quality page come from the letters on the current site, some of them old: BHEL 2014,
+  RDSO audit 2018 (next audit was due 2023), Director of Boilers UP valid to January 2021, ISO certificate to July 2021.
+  Get current copies before launch.
 - The sample rows in the enquiry tracker are made up and marked as samples.

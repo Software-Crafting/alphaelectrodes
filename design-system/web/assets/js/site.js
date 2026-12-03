@@ -12,6 +12,10 @@
     office: 'B-21 & 22, DSIIDC Complex, Kirti Nagar Industrial Area, New Delhi 110015',
     works: 'Plot B-5, Sector A-5/6, UPSIDC Tronica City, Loni, Ghaziabad, UP 201102',
     hours: 'Monday to Saturday, 10 am to 6 pm',
+    /* from the company profile on the current site */
+    supplies: ['Delhi', 'Noida', 'Faridabad', 'Panipat', 'Haryana', 'Ambala', 'Karnal', 'Punjab', 'Ludhiana', 'Amritsar',
+      'Jalandhar', 'Himachal Pradesh', 'Dehradun', 'Haridwar', 'Rudrapur', 'Jaipur', 'Jodhpur', 'Agra', 'Kanpur', 'Lucknow'],
+    exports: ['Nepal', 'Bangladesh', 'Nigeria'],
   };
 
   const NAV = [
@@ -100,6 +104,12 @@
     const current = document.body.dataset.page;
     document.querySelectorAll('[data-part="header"]').forEach((el) => { el.outerHTML = header(current); });
     document.querySelectorAll('[data-part="footer"]').forEach((el) => { el.outerHTML = footer(); });
+    const place = (name) => `<li>${icon('pin', 'ic sm')}${name}</li>`;
+    document.querySelectorAll('[data-places]').forEach((el) => {
+      el.innerHTML = `<ul class="places">${COMPANY.supplies.map(place).join('')}</ul>
+        <h3 class="places-title">Exports</h3>
+        <ul class="places exports">${COMPANY.exports.map(place).join('')}</ul>`;
+    });
     const siteHeader = document.querySelector('.site-header');
     const hero = document.querySelector('.hero');
     const onScroll = () => {

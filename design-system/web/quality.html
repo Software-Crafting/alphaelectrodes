@@ -54,6 +54,57 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head reveal">
+          <h2>What each approval covers</h2>
+          <p>Taken from the certificates and approval letters. Ask us for the current copy with your order.</p>
+        </div>
+        <div class="grid cols-2 reveal">
+          <article class="approval-card">
+            <header><span class="mark">ISO</span><div><h3>ISO 9001:2015</h3><p>Certified by LMS Certification Ltd., IAS accredited</p></div></header>
+            <ul><li>Design, development, manufacture and marketing of welding electrodes, welding wire and flux</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/iso-9001-2015.jpg" data-title="ISO 9001:2015">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark"><img src="assets/img/approvals/bis.png" alt=""></span><div><h3>Bureau of Indian Standards</h3><p>Licence CM/L-8955610, IS 814</p></div></header>
+            <ul><li>Covered electrodes for manual metal arc welding of carbon and carbon manganese steel</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/bis-licence.jpg" data-title="Bureau of Indian Standards">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark">BHEL</span><div><h3>BHEL, High Pressure Boiler Plant, Trichy</h3><p>Approved vendor, approval made permanent</p></div></header>
+            <ul><li>Alpha 6013 (E6013) for structurals</li><li>Alpha 7018 (E7018) for pressure parts</li><li>Alpha MIG CO2 wire (ER70S-6) for structurals</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/bhel-letter.jpg" data-title="BHEL, High Pressure Boiler Plant, Trichy">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark"><img src="assets/img/approvals/rdso.png" alt=""></span><div><h3>RDSO, Indian Railways</h3><p>Quality audit for MMAW electrodes to IRS M:28/2017</p></div></header>
+            <ul><li>Approved vendor: Alpha 6013 S (class A2), Alpha 8018 W (D), Alpha 101 (E1), Alpha 308L (M2), Alpha S (M5)</li><li>Developmental orders: Alpha 102 (C1), Alpha 309 (M4), Alpha Cut Rod (N1), Alpha Gouging (N2)</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/rdso-audit.jpg" data-title="RDSO, Indian Railways">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark">IBR</span><div><h3>Director of Boilers, Uttar Pradesh</h3><p>Tested in the Director's laboratory, Indian Boiler Regulation 1950</p></div></header>
+            <ul><li>Alpha 6013 (E6013)</li><li>Alpha 7018 (E7018)</li><li>I-Weld Alpha MIG wire (ER70S-6)</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/boilers-up.jpg" data-title="Director of Boilers, Uttar Pradesh">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark">NTPC</span><div><h3>NTPC Limited</h3><p>Rationalised list of welding consumables for site use</p></div></header>
+            <ul><li>Alpha 6013 (E6013) for welding structures</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/ntpc-list.jpg" data-title="NTPC Limited">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark">DMRC</span><div><h3>Delhi Metro Rail Corporation</h3><p>No objection for metro rail projects</p></div></header>
+            <ul><li>Welding electrodes and wires for ongoing and upcoming metro projects in Delhi and other cities</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/dmrc-letter.jpg" data-title="Delhi Metro Rail Corporation">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+          <article class="approval-card">
+            <header><span class="mark">NCRTC</span><div><h3>National Capital Region Transport Corporation</h3><p>No objection for the Delhi–Meerut RRTS</p></div></header>
+            <ul><li>Welding electrodes and wires for the elevated viaduct between Ghaziabad and Duhai</li></ul>
+            <button class="link" type="button" data-src="assets/img/documents/ncrtc-letter.jpg" data-title="National Capital Region Transport Corporation">View document <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
           <h2>Certificates and letters</h2>
           <p>Select a document to read it in full.</p>
         </div>
@@ -92,10 +143,10 @@
   <script src="assets/js/site.js"></script>
   <script>
     const viewer = document.querySelector('dialog.viewer');
-    document.querySelector('[data-docs]').addEventListener('click', (event) => {
+    document.querySelector('main').addEventListener('click', (event) => {
       const card = event.target.closest('[data-src]');
       if (!card) return;
-      const title = card.querySelector('span').textContent;
+      const title = card.dataset.title ?? card.querySelector('span').textContent;
       viewer.querySelector('[data-viewer-img]').src = card.dataset.src;
       viewer.querySelector('[data-viewer-img]').alt = title;
       viewer.querySelector('[data-viewer-title]').textContent = title;

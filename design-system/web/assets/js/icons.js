@@ -264,6 +264,28 @@
       <circle cx="24" cy="19" r="12" ${fill('blueSoft')}/>
       <path d="M20 15l8 8M28 15l-8 8" ${tint('blue', 2.4)}/>
       <path d="M17 13.5a8 8 0 0 1 5-3.5" ${tint('white', 2)}/>`,
+    quality: `
+      <path d="M17 26l-5 17 6-3 4 5 3-12M31 26l5 17-6-3-4 5-3-12" ${fill('green')}/>
+      <circle cx="24" cy="18" r="13" ${fill('amberSoft')}/>
+      <circle cx="24" cy="18" r="8.5" ${fill('amber')}/>
+      <path d="M24 13.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#fff" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`,
+    handshake: `
+      <path d="M3 17l7-4 6 3-9 15-4-2z" ${fill('steelSoft')}/>
+      <path d="M45 17l-7-4-6 3 9 15 4-2z" ${fill('steelSoft')}/>
+      <path d="M13 21l9-5h5l9 7-11 12c-1.6 1.6-3.6 1.4-5 0l-6-5z" ${fill('amberSoft')}/>
+      <path d="M22 16l-5 5c-1.2 1.2.2 3 1.7 2.3L24 20l9 8" ${line(1.8)}/>
+      <path d="M19 30l3 3M22.5 27l3 3M26 24.5l3 3" ${line(1.6)}/>`,
+    savings: `
+      <ellipse cx="18" cy="38" rx="12" ry="4.5" ${fill('amber')}/>
+      <path d="M6 38v-5" ${line()}/><path d="M30 38v-5" ${line()}/>
+      <ellipse cx="18" cy="33" rx="12" ry="4.5" ${fill('amberSoft')}/>
+      <ellipse cx="18" cy="28" rx="12" ry="4.5" ${fill('amber')}/>
+      <circle cx="34" cy="17" r="11" ${fill('greenSoft')}/>
+      <path d="M30 12h8M30 15.5h8M31 12c5 0 5 7 0 7h-1l6 5" ${tint('green', 2)}/>`,
+    leaf: `
+      <path d="M40 6C22 6 9 14 9 29c0 5 2 9 5 12 18 0 27-12 26-35z" ${fill('greenSoft')}/>
+      <path d="M8 44c6-12 15-22 27-30" ${tint('green', 2.4)}/>
+      <path d="M17 31h9M22 24l7 1" ${tint('green', 1.8)}/>`,
     office: `
       <rect x="9" y="5" width="22" height="37" rx="1.5" ${fill('greenSoft')}/>
       <rect x="31" y="18" width="10" height="24" rx="1" ${fill('steelSoft')}/>

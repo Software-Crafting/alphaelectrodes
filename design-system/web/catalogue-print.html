@@ -43,17 +43,24 @@
 
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/specs.js"></script>
   <script>
     (() => {
       const { categories, products } = window.CATALOGUE;
       const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const one = products.find((p) => p.slug === new URLSearchParams(location.search).get('product'));
+      const specLine = (p) => {
+        const sp = window.SPECS[p.name] ?? {};
+        const parts = [sp.standard, sp.process, sp.current, sp.gas && `Shielding gas: ${sp.gas}`].filter(Boolean);
+        return parts.length ? `<p><b>Specification.</b> ${esc(parts.join(' · '))}</p>` : '';
+      };
       const sheet = (p) => `
         <article class="sheet">
           <img src="${p.image}" alt="${esc(p.name)}">
           <div>
             <h3>${esc(p.name)}</h3>
             <div class="full-name">${esc(p.fullName)}</div>
+            ${specLine(p)}
             ${p.characteristics ? `<p><b>What it is.</b> ${esc(p.characteristics)}</p>` : ''}
             ${p.applications ? `<p><b>Where it is used.</b> ${esc(p.applications)}</p>` : ''}
             ${(p.types ?? []).map((t) => `<p><b>${esc(t.title)}.</b> ${esc(t.text)}</p>`).join('')}
