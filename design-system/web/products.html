@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Alpha Arc</title>
+  <meta name="description" content="Welding electrodes, TIG, MIG, flux cored, aluminium, submerged arc wires and tungsten electrodes from Alpha Arc.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="products">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1 data-range-title>Products</h1>
+        <p data-range-intro>Electrodes and filler wires for fabrication, maintenance and heavy industry.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap catalogue">
+        <aside class="filters" aria-label="Product ranges">
+          <h2>Ranges</h2>
+          <ul class="filter-list" data-filter-list></ul>
+        </aside>
+        <div>
+          <div class="toolbar">
+            <div class="search">
+              <svg class="ic" aria-hidden="true"><use href="#ai-ui-search"/></svg>
+              <label class="visually-hidden" for="search">Search products</label>
+              <input id="search" type="search" placeholder="Search by grade or use, for example 7018 or boiler" data-search>
+            </div>
+            <div class="filter-select">
+              <label class="visually-hidden" for="range">Range</label>
+              <select id="range" data-filter-select></select>
+            </div>
+            <span class="count" data-count></span>
+          </div>
+          <div class="grid cols-3" data-products></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap">
+        <h2>Not sure which grade you need?</h2>
+        <p>Tell us the metal and the job. Our technical team will suggest the right electrode or wire.</p>
+        <div class="btn-row">
+          <a class="btn on-dark" href="enquiry.html">Ask our team</a>
+          <a class="btn ghost-dark" href="catalogue.html">Request catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/products.js"></script>
+</body>
+</html>
