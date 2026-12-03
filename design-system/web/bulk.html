@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly requirement | Alpha Arc</title>
+  <meta name="description" content="Plants and fabrication units: share your monthly need for electrodes and wires with Alpha Arc.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="bulk">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Monthly requirement</h1>
+        <p>For plants and fabrication units that buy every month. Share your regular need once and we plan supply around it.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap form-layout">
+        <form class="form-card" data-enquiry="bulk">
+          <fieldset>
+            <legend>What you use each month</legend>
+            <div data-items data-qty-label="Per month"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Supply</legend>
+            <div class="fields">
+              <div class="field"><label for="start">Start from</label><input id="start" name="start" type="month" data-label="Start from" required></div>
+              <div class="field"><label for="frequency">Delivery</label>
+                <select id="frequency" name="frequency" data-label="Delivery" required>
+                  <option value="">Choose</option><option>Once a month</option><option>Twice a month</option><option>Once a quarter</option>
+                </select></div>
+              <div class="field"><label for="industry">Industry</label>
+                <select id="industry" name="industry" data-label="Industry" required>
+                  <option value="">Choose</option><option>Power</option><option>Cement</option><option>Sugar</option><option>Construction</option><option>Mining</option><option>Pulp and paper</option><option>Railways</option><option>General fabrication</option><option>Other</option>
+                </select></div>
+              <div class="field"><label for="city">Delivery city</label><input id="city" name="city" autocomplete="address-level2" required></div>
+              <div class="field full">
+                <span class="label">Approvals your work needs <span class="optional">(optional)</span></span>
+                <div class="checks" style="margin-top:6px">
+                  <label class="check"><input id="ap-bis" type="checkbox" name="approvals" value="BIS" data-label="Approvals needed">BIS</label>
+                  <label class="check"><input id="ap-rdso" type="checkbox" name="approvals" value="RDSO">RDSO</label>
+                  <label class="check"><input id="ap-ibr" type="checkbox" name="approvals" value="IBR">IBR (boilers)</label>
+                  <label class="check"><input id="ap-irs" type="checkbox" name="approvals" value="IRS">IRS (shipping)</label>
+                  <label class="check"><input id="ap-bhel" type="checkbox" name="approvals" value="BHEL">BHEL</label>
+                  <label class="check"><input id="ap-ntpc" type="checkbox" name="approvals" value="NTPC">NTPC</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your details</legend>
+            <div class="fields">
+              <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></div>
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-message="Enter a 10 digit phone number."></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field full"><label for="message">Notes <span class="optional">(optional)</span></label><textarea id="message" name="message" placeholder="For example, packing, test certificates or a target price"></textarea></div>
+            </div>
+          </fieldset>
+
+          <div class="form-foot">
+            <p>Our sales team reviews every plan and calls you to agree prices and dates.</p>
+            <button class="btn" type="submit">Send requirement</button>
+          </div>
+        </form>
+
+        <aside class="aside">
+          <div class="aside-card">
+            <svg class="ai md" aria-hidden="true"><use href="#ai-monthly"/></svg>
+            <h3>How a monthly plan works</h3>
+            <ol class="steps" style="margin-top:14px">
+              <li><strong>You share the plan</strong>with grades, sizes and monthly quantities.</li>
+              <li><strong>We agree prices and dates</strong>on a call with your purchase team.</li>
+              <li><strong>Supply runs on schedule</strong>from our works in Loni, Ghaziabad.</li>
+            </ol>
+          </div>
+          <div class="aside-card">
+            <svg class="ai md" aria-hidden="true"><use href="#ai-factory"/></svg>
+            <h3>Capacity for regular orders</h3>
+            <p>3,500 MT of electrodes and 3,000 MT of MIG wire a year.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

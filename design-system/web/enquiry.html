@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send an enquiry | Alpha Arc</title>
+  <meta name="description" content="Ask Alpha Arc for a price: choose the electrode or wire, size and quantity.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="enquiry">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Send an enquiry</h1>
+        <p>Pick the products, sizes and quantities. Our sales team will call you back with a price.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap form-layout">
+        <form class="form-card" data-enquiry="product">
+          <fieldset>
+            <legend>Products</legend>
+            <div data-items></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your details</legend>
+            <div class="fields">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="company">Company <span class="optional">(optional)</span></label><input id="company" name="company" autocomplete="organization"></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-message="Enter a 10 digit phone number."></div>
+              <div class="field"><label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+              <div class="field full"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+              <div class="field full"><label for="message">Anything else <span class="optional">(optional)</span></label><textarea id="message" name="message" placeholder="For example, the job, delivery date or approval you need"></textarea></div>
+            </div>
+          </fieldset>
+
+          <div class="form-foot">
+            <p>We use these details only to reply to this enquiry.</p>
+            <button class="btn" type="submit">Send enquiry</button>
+          </div>
+        </form>
+
+        <aside class="aside">
+          <div class="aside-card">
+            <svg class="ai md" aria-hidden="true"><use href="#ai-enquiry"/></svg>
+            <h3>What happens next</h3>
+            <ol class="steps" style="margin-top:14px">
+              <li><strong>You get a confirmation</strong>with your enquiry number, by email.</li>
+              <li><strong>Our sales team calls you</strong>with the price, packing and delivery date.</li>
+              <li><strong>Samples on request</strong>for trials before a bulk order.</li>
+            </ol>
+          </div>
+          <div class="aside-card">
+            <svg class="ai md" aria-hidden="true"><use href="#ai-support"/></svg>
+            <h3>Prefer to call?</h3>
+            <p>Monday to Saturday, 10 am to 6 pm.</p>
+            <a class="contact-line" href="tel:+911141041441"><svg class="ic" aria-hidden="true"><use href="#ai-ui-phone"/></svg>011-4104 1441</a>
+            <a class="contact-line" href="tel:+918368063014"><svg class="ic" aria-hidden="true"><use href="#ai-ui-phone"/></svg>+91 83680 63014</a>
+          </div>
+          <div class="aside-card">
+            <svg class="ai md" aria-hidden="true"><use href="#ai-monthly"/></svg>
+            <h3>Buying every month?</h3>
+            <p>Share your regular requirement once and we plan supply around it.</p>
+            <a class="link" style="margin-top:10px" href="bulk.html">Monthly requirement <svg class="ic" aria-hidden="true"><use href="#ai-ui-arrow-right"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

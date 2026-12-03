@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquiry tracker | Alpha Arc</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="tracker">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Enquiry tracker</h1>
+        <p>Every form on the website lands here. Move each one from new to confirmed so no buyer is forgotten. In the live site this page sits behind the team login.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="tracker-stats" data-stats></div>
+        <div class="tracker-bar">
+          <div class="search">
+            <svg class="ic" aria-hidden="true"><use href="#ai-ui-search"/></svg>
+            <label class="visually-hidden" for="find">Search enquiries</label>
+            <input id="find" type="search" placeholder="Search by name, city, product or reference" data-filter-search>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <label class="visually-hidden" for="status">Status</label><select id="status" data-filter-status></select>
+            <label class="visually-hidden" for="type">Type</label><select id="type" data-filter-type></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Reference</th><th>From</th><th>Type</th><th>Products</th><th>Status</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <p class="center" style="margin-top:24px"><button class="btn secondary sm" type="button" data-reset>Reset demo data</button></p>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/tracker.js"></script>
+</body>
+</html>

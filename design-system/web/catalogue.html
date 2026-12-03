@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request the catalogue | Alpha Arc</title>
+  <meta name="description" content="Request the Alpha Arc catalogue of welding electrodes and wires by email.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="catalogue">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1 data-title>Request the catalogue</h1>
+        <p data-intro>Every grade with what it is and where it is used. Enter your details and we email it to you.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap form-layout">
+        <form class="form-card" data-enquiry="catalogue">
+          <input type="hidden" name="product" data-label="Data sheet">
+          <div class="fields">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-message="Enter a 10 digit phone number."></div>
+            <div class="field full"><label for="city">City <span class="optional">(optional)</span></label><input id="city" name="city" autocomplete="address-level2"></div>
+          </div>
+          <div class="form-foot">
+            <p>We email it to you, and may call once to ask if you need help.</p>
+            <button class="btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#ai-ui-mail"/></svg>Request catalogue</button>
+          </div>
+        </form>
+
+        <aside class="aside">
+          <div class="aside-card">
+            <img src="assets/img/photos/product-range.png" alt="Victor electrode packs and a MIG wire spool" loading="lazy">
+            <h3>Inside the catalogue</h3>
+            <ul class="ticks">
+              <li><svg class="ic" aria-hidden="true"><use href="#ai-ui-check"/></svg>57 grades in 15 ranges</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#ai-ui-check"/></svg>What each grade is and where it is used</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#ai-ui-check"/></svg>Sent to your email as a PDF</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script>
+    /* catalogue.html?product=SLUG asks for one data sheet instead of the full catalogue */
+    const product = Site.findProduct(Site.params.get('product'));
+    if (product) {
+      document.querySelector('[data-title]').textContent = `Request the ${product.name} data sheet`;
+      document.querySelector('[data-intro]').textContent = 'Enter your details and we email the data sheet to you.';
+      document.querySelector('[type=submit]').lastChild.textContent = 'Request data sheet';
+      document.querySelector('input[name="product"]').value = product.slug;
+      document.title = `Request the ${product.name} data sheet | Alpha Arc`;
+    }
+  </script>
+</body>
+</html>
