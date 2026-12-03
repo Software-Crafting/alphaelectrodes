@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industries | Alpha Arc</title>
+  <meta name="description" content="Welding electrodes and wires for power, cement, sugar, construction, mining and pulp and paper plants.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="industries">
+  <div data-part="header"></div>
+
+  <main>
+    <section class="hero page-hero">
+      <img src="assets/img/photos/welding-sparks.jpg" alt="" fetchpriority="high">
+      <div class="wrap page-hero-text">
+        <h1>Industries we supply</h1>
+        <p>The ranges each industry uses most, taken from where our grades are applied.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" data-industries></div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap">
+        <h2>Your industry is not listed?</h2>
+        <p>Tell us the metal and the job, and we will suggest the right grade.</p>
+        <div class="btn-row"><a class="btn on-dark" href="enquiry.html">Ask our team</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-part="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    /* the jobs come from the applications on each product page */
+    const INDUSTRIES = [
+      { id: 'power', name: 'Power', job: 'Boiler tubes, steam pipelines, pressure vessels and tanks.', photo: 'power.jpg', ranges: ['creep-resisting', 'low-hydrogen', 'tig-wire', 'stainless'] },
+      { id: 'cement', name: 'Cement', job: 'Crusher hammers, worn parts and cast iron housings.', photo: 'cement.jpg', ranges: ['hard-facing', 'cast-iron', 'cutting'] },
+      { id: 'sugar', name: 'Sugar', job: 'Cane cutting knives, process tanks and general repairs.', photo: 'sugar.jpg', ranges: ['hard-facing', 'stainless', 'general-purpose'] },
+      { id: 'construction', name: 'Construction', job: 'Structural steel, bridges, cranes and site fabrication.', photo: 'construction.jpg', ranges: ['general-purpose', 'low-hydrogen', 'high-tensile', 'mig-wire'] },
+      { id: 'mining', name: 'Mining', job: 'Crusher hammers, mine rails and earth moving parts.', photo: 'mining.jpg', ranges: ['hard-facing', 'high-tensile', 'cutting'] },
+      { id: 'paper', name: 'Pulp and paper', job: 'Tanks, vessels, acid resisting coils and pipe fittings.', photo: 'paper.jpg', ranges: ['stainless', 'tig-wire', 'cast-iron'] },
+    ];
+    document.querySelector('[data-industries]').innerHTML = INDUSTRIES.map((ind, i) => `
+      <article class="industry reveal" id="${ind.id}">
+        <div class="section-head" style="margin-bottom:32px">
+          <h2>${ind.name}</h2>
+          <p>${ind.job}</p>
+        </div>
+        <div class="split${i % 2 ? ' reverse' : ''}">
+          <img src="assets/img/industries/${ind.photo}" alt="" loading="lazy">
+          <div class="range-links">
+            ${ind.ranges.map((id) => Site.findCategory(id)).map((c) => `
+              <a href="products.html?range=${c.id}">${Site.icon(c.id, 'ai md')}<span>${c.name}</span>${Site.icon('arrow-right')}</a>`).join('')}
+          </div>
+        </div>
+      </article>`).join('');
+    Site.reveal();
+  </script>
+</body>
+</html>
